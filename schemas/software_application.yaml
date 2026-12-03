@@ -71,14 +71,14 @@ $defs:
     description: A person (alive, dead, undead, or fictional).
     type: object
     required:
-    - givenName
-    - familyName
     - email
-    - affiliation
     properties:
       '@type':
         type: string
         const: https://schema.org/Person
+      name:
+        description: The name of the item.
+        type: string
       givenName:
         description: Given name. In the U.S., the first name of a Person.
         type: string
