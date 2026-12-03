@@ -29,7 +29,6 @@ from pydantic import (
     EmailStr,
     Field,
     RootModel,
-    computed_field,
     model_validator,
 )
 
@@ -156,11 +155,9 @@ class Person(SoftwareApplicationModel):
             raise ValueError("Provide either 'name' or both 'familyName' and 'givenName'.")
         return self
 
-    # Mypy does not support decorators on properties; Pydantic requires this order.
-    @computed_field  # type: ignore[prop-decorator]
     @property
     def full_name(self) -> str:
-        """The family and given names, or the supplied name.
+        """The family and given names, or the supplied name, excluded from serialization.
 
         Raises:
             ValueError: If validation was bypassed and no name is available.
