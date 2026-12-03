@@ -458,8 +458,8 @@ class SoftwareApplication(SoftwareApplicationModel):
     """
     Software application help.
     """
-    publisher: Organization = Field(
-        ...,
+    publisher: Organization | None = Field(
+        default=None,
         validation_alias=AliasChoices("publisher", "https://schema.org/publisher"),
         serialization_alias="https://schema.org/publisher",
     )
