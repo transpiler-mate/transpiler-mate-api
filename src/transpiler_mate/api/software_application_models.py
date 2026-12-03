@@ -425,8 +425,8 @@ class SoftwareApplication(SoftwareApplicationModel):
     """
     Version of the software instance.
     """
-    software_help: CreativeWork | list[CreativeWork] = Field(
-        ...,
+    software_help: CreativeWork | list[CreativeWork] | None = Field(
+        default=None,
         validation_alias=AliasChoices("softwareHelp", "https://schema.org/softwareHelp"),
         serialization_alias="https://schema.org/softwareHelp",
     )

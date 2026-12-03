@@ -225,7 +225,7 @@ $defs:
     - license
     # Current version of the software
     - softwareVersion
-    - softwareHelp
+    # - softwareHelp removed because of #11
     # Publisher
     - publisher
     # Authors
