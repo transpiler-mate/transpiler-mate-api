@@ -156,13 +156,20 @@ class Person(SoftwareApplicationModel):
             raise ValueError("Provide either 'name' or both 'familyName' and 'givenName'.")
         return self
 
-    @computed_field
+    # Mypy does not support decorators on properties; Pydantic requires this order.
+    @computed_field  # type: ignore[prop-decorator]
     @property
     def full_name(self) -> str:
+        """The family and given names, or the supplied name.
+
+        Raises:
+            ValueError: If validation was bypassed and no name is available.
+        """
         if self.family_name and self.given_name:
             return f"{self.family_name}, {self.given_name}"
 
-        assert self.name is not None  # Guaranteed by validate_name().
+        if self.name is None:
+            raise ValueError("Provide either 'name' or both 'familyName' and 'givenName'.")
         return self.name
 
 
