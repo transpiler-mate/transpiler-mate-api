@@ -20,7 +20,7 @@ build-backend = "hatchling.build"
 name = "transpiler-mate-api"
 dynamic = ["version"]
 description = "Stable, execution-environment-neutral contracts for transpiler-mate plugins"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 keywords = [
@@ -129,7 +129,7 @@ test-cov = "pytest --cov --cov-report=term-missing --cov-report=xml:coverage.xml
 test-show-setup = "pytest --setup-show {args:tests}"
 
 [[tool.hatch.envs.test.matrix]]
-python = ["3.10", "3.11", "3.12", "3.13", "3.14"]
+python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
 # ---------------------------------------------------------------------------
 # Pytest
