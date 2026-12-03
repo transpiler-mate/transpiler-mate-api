@@ -9,6 +9,10 @@ Stable contracts shared by the runtime and independently distributed plugins.
 
 This package deliberately contains no Click dependency, entry-point discovery, source loading, or application orchestration.
 
+> [!IMPORTANT]
+> Starting with version 1.1.0, Python 3.10 support has been removed because it has
+> reached end of life (EOL). Python 3.15 is now supported.
+
 ## License
 
 [![Apache License, Version 2.0](https://img.shields.io/badge/license-Apache%20License%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)

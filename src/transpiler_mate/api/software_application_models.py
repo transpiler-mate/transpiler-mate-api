@@ -19,7 +19,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Any, Literal
+from typing import Any, Literal, Self
 
 from pydantic import (
     AliasChoices,
@@ -29,6 +29,7 @@ from pydantic import (
     EmailStr,
     Field,
     RootModel,
+    model_validator,
 )
 
 
@@ -98,16 +99,24 @@ class Person(SoftwareApplicationModel):
         validation_alias="@type",
         serialization_alias="@type",
     )
-    given_name: str = Field(
-        ...,
+    name: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("givenName", "https://schema.org/name"),
+        serialization_alias="https://schema.org/name",
+    )
+    """
+    The name of the item.
+    """
+    given_name: str | None = Field(
+        default=None,
         validation_alias=AliasChoices("givenName", "https://schema.org/givenName"),
         serialization_alias="https://schema.org/givenName",
     )
     """
     Given name. In the U.S., the first name of a Person.
     """
-    family_name: str = Field(
-        ...,
+    family_name: str | None = Field(
+        default=None,
         validation_alias=AliasChoices("familyName", "https://schema.org/familyName"),
         serialization_alias="https://schema.org/familyName",
     )
@@ -131,14 +140,34 @@ class Person(SoftwareApplicationModel):
     The identifier property represents any kind of identifier for any kind of [[Thing]], such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See [background notes](/docs/datamodel.html#identifierBg) for more details.
 
     """
-    affiliation: Organization | list[Organization] = Field(
-        ...,
+    affiliation: Organization | list[Organization] | None = Field(
+        default=None,
         validation_alias=AliasChoices("affiliation", "https://schema.org/affiliation"),
         serialization_alias="https://schema.org/affiliation",
     )
     """
     An organization that this person is affiliated with. For example, a school/university, a club, or a team.
     """
+
+    @model_validator(mode="after")
+    def validate_name(self) -> Self:
+        if not (self.name or (self.family_name and self.given_name)):
+            raise ValueError("Provide either 'name' or both 'familyName' and 'givenName'.")
+        return self
+
+    @property
+    def full_name(self) -> str:
+        """The family and given names, or the supplied name, excluded from serialization.
+
+        Raises:
+            ValueError: If validation was bypassed and no name is available.
+        """
+        if self.family_name and self.given_name:
+            return f"{self.family_name}, {self.given_name}"
+
+        if self.name is None:
+            raise ValueError("Provide either 'name' or both 'familyName' and 'givenName'.")
+        return self.name
 
 
 class Role(SoftwareApplicationModel):
@@ -425,16 +454,16 @@ class SoftwareApplication(SoftwareApplicationModel):
     """
     Version of the software instance.
     """
-    software_help: CreativeWork | list[CreativeWork] = Field(
-        ...,
+    software_help: CreativeWork | list[CreativeWork] | None = Field(
+        default=None,
         validation_alias=AliasChoices("softwareHelp", "https://schema.org/softwareHelp"),
         serialization_alias="https://schema.org/softwareHelp",
     )
     """
     Software application help.
     """
-    publisher: Organization = Field(
-        ...,
+    publisher: Organization | None = Field(
+        default=None,
         validation_alias=AliasChoices("publisher", "https://schema.org/publisher"),
         serialization_alias="https://schema.org/publisher",
     )
