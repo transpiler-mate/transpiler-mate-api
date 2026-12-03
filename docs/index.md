@@ -4,6 +4,11 @@
 
 Use it to declare a stateless plugin, describe its typed options, inspect a runtime-prepared CWL context, and report failures in a form a host can understand.
 
+!!! important "Python version support"
+
+    Starting with version 1.1.0, Python 3.10 support has been removed because it has
+    reached end of life (EOL). Python 3.15 is now supported.
+
 ## Choose what you need
 
 - **Learn by building:** [Build your first plugin](tutorials/build-your-first-plugin.md) starts with an empty package and finishes with a tested plugin.
